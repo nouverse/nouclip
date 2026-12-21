@@ -531,19 +531,19 @@ Takes a Whisper JSON from `nouclip extract`, or a YouTube link directly — its 
 NouClip automatically loads configuration from `~/.nouclip/.env` (global) and `./.env` (local directory). Existing shell environment variables take precedence.
 
 ### Minimal vs Optional Configuration
-- **THE ONLY ONE TO SET:** `NOUCLIP_OPENAI_AUDIO_URL` — your Whisper STT endpoint. It falls back to `http://localhost:8880`, so it can be omitted **only** when a local Whisper server already listens there; any other setup (Groq, OpenAI, a different port) must set it or every transcription step fails.
+- **THE ONLY ONE TO SET:** `NOUCLIP_OPENAI_AUDIO_URL` — your Whisper STT endpoint. It falls back to `http://localhost:3900` (a local VoiceStudio backend), so it can be omitted **only** when a local Whisper server already listens there; any other setup (Groq, OpenAI, a different port) must set it or every transcription step fails.
 - **OPTIONAL:** Everything else works out-of-the-box using sensible defaults!
   - `NOUCLIP_OPENAI_AUDIO_API_KEY` is **optional** (leave blank for local Whisper compute).
   - All storage paths default cleanly to `~/.nouclip/`.
   - LLM variables are **optional** (only used when extracting viral moments via LLM heuristics).
   - Binaries (`ffmpeg`, `ffprobe`, `yt-dlp`) are auto-detected from system `$PATH`.
 
-### Quick Minimal Setup (Local Voice Compute)
+### Quick Minimal Setup (Local VoiceStudio)
 ```bash
 mkdir -p ~/.nouclip
 cat << 'EOF' > ~/.nouclip/.env
 # Required: Endpoint for Whisper STT
-NOUCLIP_OPENAI_AUDIO_URL=http://localhost:8880
+NOUCLIP_OPENAI_AUDIO_URL=http://localhost:3900
 EOF
 ```
 
@@ -551,7 +551,7 @@ EOF
 
 | Variable Name | Fallback Key | Requirement | Default Value | Description |
 |---|---|---|---|---|
-| `NOUCLIP_OPENAI_AUDIO_URL` | `OPENAI_AUDIO_URL` | **Set in practice** | `http://localhost:8880` | Whisper STT endpoint (local or remote OpenAI/Groq) |
+| `NOUCLIP_OPENAI_AUDIO_URL` | `OPENAI_AUDIO_URL` | **Set in practice** | `http://localhost:3900` | Whisper STT endpoint (local or remote OpenAI/Groq) |
 | `NOUCLIP_OPENAI_AUDIO_API_KEY` | `OPENAI_AUDIO_API_KEY` | **Optional** | *(empty)* | API Key for audio endpoint (not required for local compute) |
 | `NOUCLIP_OPENAI_AUDIO_MODEL` | `OPENAI_AUDIO_MODEL` | **Optional** | `large-v3` | Whisper model identifier |
 | `NOUCLIP_WORKSPACE_DIR` | - | **Optional** | `./.nouclip` if present, else `~/.nouclip` | Root workspace directory for all artifacts & caches |

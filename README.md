@@ -35,7 +35,7 @@ Designed for automated workflows, AI agent harnesses, and power users who need d
 - ✍️ **Draft & Staged Workflow (`--draft` / `--no-burn`):** Cuts and prepares transcript/ASS files for human or agent review before burning subtitles into the final video.
 - 💬 **YouTube Captions First (`--captions`):** For a YouTube link, `auto`, `transcript` and `highlight` read the video's own captions (uploaded, or YouTube's per-word speech recognition) before sending any audio to Whisper — no STT endpoint needed, nothing downloaded for a transcript. Automatic translations are never used. `--captions only` never transcribes; `--captions off` always does.
 - 📝 **Timed Transcripts for Summaries:** `nouclip transcript <youtube-link> --lang en` writes `[mm:ss -> mm:ss]` paragraphs an AI agent can summarize with chapters and timestamps.
-- 🎙️ **GPU STT Integration:** Directly integrates with local GPU endpoints like **[Voice Compute](https://github.com/nouverse/voice-compute)** or any OpenAI-compatible Whisper API.
+- 🎙️ **GPU STT Integration:** Directly integrates with local GPU endpoints like **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** (its OpenAI-compatible transcription endpoint) or any OpenAI-compatible Whisper API.
 
 ---
 
@@ -131,7 +131,7 @@ Update the way you installed: `bun add -g nouclip@latest`, `npm install -g noucl
    - **macOS:** `brew install ffmpeg yt-dlp`
    - **Ubuntu/Debian:** `sudo apt install ffmpeg && pip install yt-dlp`
    - **Windows:** `winget install Gyan.FFmpeg yt-dlp`
-2. *(Optional)* **[Voice Compute](https://github.com/nouverse/voice-compute)** or an OpenAI Whisper API endpoint for generating word-level subtitle timings.
+2. *(Optional)* **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** or an OpenAI Whisper API endpoint for generating word-level subtitle timings.
 
 ---
 
@@ -151,8 +151,8 @@ NOUCLIP_DOWNLOAD_DIR=~/.nouclip/downloads
 NOUCLIP_TRANSCRIPT_DIR=~/.nouclip/transcripts
 NOUCLIP_OUTPUT_DIR=~/.nouclip/output
 
-# STT Whisper / Audio Endpoint (Local voice-compute or Cloud OpenAI/Groq)
-NOUCLIP_OPENAI_AUDIO_URL=http://localhost:8880
+# STT Whisper / Audio Endpoint (local VoiceStudio or cloud OpenAI/Groq)
+NOUCLIP_OPENAI_AUDIO_URL=http://localhost:3900
 NOUCLIP_OPENAI_AUDIO_API_KEY=
 NOUCLIP_OPENAI_AUDIO_MODEL=large-v3
 

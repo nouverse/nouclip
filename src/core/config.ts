@@ -31,7 +31,7 @@ export const ENV_KEYS = {
 } as const;
 
 export const DEFAULTS = {
-  audioUrl: 'http://localhost:8880',
+  audioUrl: 'http://localhost:3900',
   audioModel: 'large-v3',
   llmUrl: 'https://api.openai.com/v1',
   llmModel: 'gpt-4o-mini'
