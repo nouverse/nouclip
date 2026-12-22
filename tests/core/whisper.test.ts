@@ -3,8 +3,8 @@ import { WhisperClient } from '@/core/whisper';
 
 describe('WhisperClient.buildTranscriptionEndpoint', () => {
   it('appends /v1/audio/transcriptions to a bare host', () => {
-    expect(WhisperClient.buildTranscriptionEndpoint('http://localhost:8880')).toBe(
-      'http://localhost:8880/v1/audio/transcriptions'
+    expect(WhisperClient.buildTranscriptionEndpoint('http://localhost:3900')).toBe(
+      'http://localhost:3900/v1/audio/transcriptions'
     );
   });
 

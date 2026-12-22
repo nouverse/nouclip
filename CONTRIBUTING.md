@@ -25,7 +25,7 @@ Before starting, ensure you have the required runtime and media tools installed:
    - **Windows:** `winget install Gyan.FFmpeg yt-dlp`
 
 3. *(Optional for STT transcription)*:
-   - Self-hosted **[Voice Compute](https://github.com/nouverse/voice-compute)** running locally on `http://localhost:8880`, OR
+   - Self-hosted **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** running locally on `http://localhost:3900`, OR
    - Any OpenAI-compatible cloud STT provider (e.g. **Groq**, **OpenAI**) by setting `NOUCLIP_OPENAI_AUDIO_URL` and `NOUCLIP_OPENAI_AUDIO_API_KEY`.
 
 ---

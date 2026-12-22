@@ -22,7 +22,7 @@ export interface TranscribeOptions {
 export class WhisperClient {
   /**
    * Builds the OpenAI-compatible transcription endpoint.
-   * Accepts a bare host (`http://localhost:8880`), a versioned base
+   * Accepts a bare host (`http://localhost:3900`), a versioned base
    * (`https://api.openai.com/v1`) or the full endpoint, so users can paste
    * whichever form their provider documents without producing `/v1/v1/...`.
    */
@@ -92,7 +92,7 @@ export class WhisperClient {
       throw new Error(
         [
           `Failed to reach the Audio STT API at ${apiUrl}: ${getErrorMessage(err)}`,
-          'Make sure Whisper STT is running (e.g. voice-compute) or set NOUCLIP_OPENAI_AUDIO_URL',
+          'Make sure Whisper STT is running (e.g. VoiceStudio) or set NOUCLIP_OPENAI_AUDIO_URL',
           'to a valid OpenAI-compatible speech endpoint (e.g. Groq, OpenAI).'
         ].join('\n')
       );
